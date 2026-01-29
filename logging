@@ -1,0 +1,48 @@
+import logging
+
+# Configure logging
+logging.basicConfig(
+    filename="error_log.txt",
+    level=logging.ERROR,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
+
+# Custom Exception
+class NegativeNumberError(Exception):
+    pass
+
+
+def divide_numbers(a, b):
+    try:
+        if a < 0 or b < 0:
+            raise NegativeNumberError("Negative numbers are not allowed")
+
+        result = a / b
+
+    except ZeroDivisionError:
+        logging.error("Attempted division by zero")
+        print("Error: Cannot divide by zero")
+
+    except ValueError:
+        logging.error("Invalid input type")
+        print("Error: Invalid input")
+
+    except NegativeNumberError as ne:
+        logging.error(ne)
+        print("Error:", ne)
+
+    except Exception as e:
+        logging.error(f"Unexpected Error: {e}")
+        print("Unexpected error occurred")
+
+    else:
+        print("Result:", result)
+
+    finally:
+        print("Execution completed")
+
+
+# ---- Simulating Runtime Errors ----
+divide_numbers(10, 0)     # ZeroDivisionError
+divide_numbers(-5, 2)     # Custom Exception
+divide_numbers(10, 2)     # Successful case
